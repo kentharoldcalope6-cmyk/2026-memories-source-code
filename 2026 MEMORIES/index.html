@@ -1,0 +1,655 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#fff0f5">
+<title>Our Beautiful Memories ♡</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #fff0f5, #f9e3ec, #fff8ef);
+    color: #75465b;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    padding: 20px 10px;
+}
+
+header h1 {
+    font-size: clamp(21px, 5vw, 30px);
+    margin: 8px 0;
+}
+
+/* FIRST SCREEN */
+
+#home {
+    min-height: 85vh;
+    min-height: 85svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 12px;
+}
+
+.vase {
+    display: block;
+    width: min(85vw, 380px);
+    max-height: 55svh;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    background: transparent;
+    filter: drop-shadow(0 12px 15px #b77b9850);
+    animation: vaseFloat 3s ease-in-out infinite;
+}
+
+@keyframes vaseFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+/* ENVELOPE */
+
+.envelope {
+    position: relative;
+    width: 145px;
+    height: 95px;
+    background: #f4a9c5;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 8px 20px #b77b9850;
+    flex-shrink: 0;
+}
+
+.envelope-bottom {
+    position: absolute;
+    inset: 0;
+    background: #e98fb2;
+    clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+    z-index: 2;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #f7b7ce;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    z-index: 3;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #eea1bd;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    transform-origin: top;
+    transition: .7s;
+    z-index: 4;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-label {
+    margin-top: 15px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .5; }
+}
+
+/* MEMORIES */
+
+#memories {
+    display: none;
+    width: 100%;
+    padding: 15px;
+}
+
+.section-title {
+    text-align: center;
+    margin: 15px 0 25px;
+    font-size: 23px;
+}
+
+/* PHOTO GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+}
+
+.photo-card {
+    min-width: 0;
+    background: white;
+    padding: 6px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px #b77b9830;
+}
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* BOOK */
+
+.book-section {
+    text-align: center;
+    padding: 60px 10px 75px;
+}
+
+.book-section h2 {
+    font-size: 23px;
+}
+
+.book {
+    width: 190px;
+    height: 245px;
+    margin: 25px auto;
+    position: relative;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.book-pages {
+    position: absolute;
+    inset: 0;
+    background: #fff8ed;
+    border-radius: 5px 12px 12px 5px;
+    box-shadow: 5px 5px 15px #9d668050;
+}
+
+.book-cover {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #d77b9e, #9e557b);
+    color: white;
+    border-radius: 5px 12px 12px 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transform-origin: left;
+    transition: transform 1.2s;
+    z-index: 2;
+    backface-visibility: hidden;
+}
+
+.book.open .book-cover {
+    transform: rotateY(-155deg);
+}
+
+.book-cover h2 {
+    font-size: 25px;
+}
+
+.book-cover span {
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+/* FLOATING MESSAGE */
+
+#messageOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #311c2bbd;
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+}
+
+.message-paper {
+    width: 100%;
+    max-width: 600px;
+    max-height: 88vh;
+    max-height: 88svh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #fffaf5;
+    border-radius: 18px;
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: 0 15px 50px #0004;
+    animation: floatMessage .9s ease both;
+}
+
+@keyframes floatMessage {
+    from {
+        opacity: 0;
+        transform: translateY(45px) scale(.92);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.message-paper h2 {
+    color: #b85f85;
+    margin-top: 0;
+    font-size: 25px;
+}
+
+.message-text {
+    line-height: 1.9;
+    font-size: 15px;
+    color: #684957;
+    overflow-wrap: break-word;
+}
+
+.message-sign {
+    margin: 20px 0;
+    color: #b85f85;
+    font-style: italic;
+}
+
+/* CREDITS BELOW MESSAGE */
+
+.message-credits {
+    border-top: 1px solid #e9cbd8;
+    padding-top: 18px;
+    margin-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    text-align: left;
+    font-family: Arial, sans-serif;
+}
+
+.credit-left {
+    flex: 1.4;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.credit-left strong {
+    color: #a34f73;
+}
+
+.credit-right {
+    flex: 1;
+    min-width: 0;
+    text-align: right;
+    font-size: 12px;
+    font-weight: bold;
+    color: #a34f73;
+    overflow-wrap: anywhere;
+}
+
+.close-btn {
+    margin-top: 22px;
+    padding: 11px 28px;
+    border: none;
+    border-radius: 25px;
+    background: #d77b9e;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* BUTTERFLIES */
+
+.butterfly {
+    position: fixed;
+    font-size: 20px;
+    pointer-events: none;
+    z-index: 5;
+    animation: fly 12s linear infinite;
+}
+
+.b1 { left: 5%; top: 25%; }
+.b2 { left: 80%; top: 40%; animation-delay: 3s; }
+.b3 { left: 45%; top: 70%; animation-delay: 6s; }
+
+@keyframes fly {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(45px, -55px) rotate(20deg); }
+    50% { transform: translate(85px, 15px) rotate(-15deg); }
+    75% { transform: translate(35px, 65px) rotate(15deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* PHONE RESPONSIVE */
+
+@media screen and (max-width: 600px) {
+
+    header {
+        padding: 15px 8px;
+    }
+
+    #home {
+        min-height: 80vh;
+        min-height: 80svh;
+        padding: 12px;
+    }
+
+    .vase {
+        width: min(92vw, 340px);
+        max-height: 50svh;
+        object-fit: contain;
+    }
+
+    .envelope {
+        width: 125px;
+        height: 82px;
+    }
+
+    #memories {
+        padding: 12px 9px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .photo-card {
+        padding: 5px;
+    }
+
+    .photo-card img {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+    }
+
+    .book {
+        width: 165px;
+        height: 215px;
+    }
+
+    #messageOverlay {
+        padding: 10px;
+    }
+
+    .message-paper {
+        width: 100%;
+        max-width: 440px;
+        max-height: 86svh;
+        padding: 22px 15px;
+        border-radius: 15px;
+    }
+
+    .message-paper h2 {
+        font-size: 22px;
+    }
+
+    .message-text {
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .message-credits {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        gap: 12px;
+    }
+
+    .credit-left,
+    .credit-right {
+        width: 100%;
+        text-align: left;
+        font-size: 11px;
+    }
+}
+
+/* TABLET AND DESKTOP */
+
+@media screen and (min-width: 601px) {
+    .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media screen and (min-width: 900px) {
+    .gallery {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Our Beautiful Memories ♡</h1>
+</header>
+
+<!-- FIRST SCREEN -->
+
+<div id="home">
+
+    <img
+        src="./vase.png"
+        class="vase"
+        alt="Flower Bouquet"
+    >
+
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+        <div class="envelope-bottom"></div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+    </div>
+
+    <div class="envelope-label">CLICK TO OPEN ♡</div>
+
+</div>
+
+<!-- PHOTO MEMORIES -->
+
+<div id="memories">
+
+    <h2 class="section-title">Our Memories ♡</h2>
+
+    <div class="gallery">
+
+        <div class="photo-card">
+            <img src="./photo1.jpg" alt="Memory 1">
+        </div>
+
+        <div class="photo-card">
+            <img src="./photo2.jpg" alt="Memory 2">
+        </div>
+
+        <div class="photo-card">
+            <img src="./photo3.jpg" alt="Memory 3">
+        </div>
+
+        <div class="photo-card">
+            <img src="./photo4.jpg" alt="Memory 4">
+        </div>
+
+        <div class="photo-card">
+            <img src="./photo5.jpg" alt="Memory 5">
+        </div>
+
+        <div class="photo-card">
+            <img src="./photo6.jpg" alt="Memory 6">
+        </div>
+
+        <div class="photo-card">
+            <img src="./photo7.jpg" alt="Memory 7">
+        </div>
+
+        <div class="photo-card">
+            <img src="./photo8.jpg" alt="Memory 8">
+        </div>
+
+    </div>
+
+    <!-- BOOK -->
+
+    <section class="book-section">
+
+        <h2>One Last Message ♡</h2>
+        <p>There's something inside this book for you.</p>
+
+        <div class="book" id="book" onclick="openBook()">
+
+            <div class="book-pages"></div>
+
+            <div class="book-cover">
+                <h2>Memories</h2>
+                <span>OPEN ♡</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- MESSAGE AND CREDITS -->
+
+<div id="messageOverlay">
+
+    <div class="message-paper">
+
+        <h2>♡ Thank You ♡</h2>
+
+        <p class="message-text">
+            Gusto ko lang mag-thank you sa lahat ng pinagsamahan natin—mula sa mga walang humpay na tawanan, mga biglaang lakad, hanggang sa mga kwentuhang inabot na ng madaling-araw. Sobrang swerte ko na kayo ang naging tropa ko dahil kahit anong mangyari, alam kong may masasandalan ako. Nawa’y marami pa tayong memories na pagsaluhan sa mga susunod na taon!
+        </p>
+
+        <div class="message-sign">
+            With love and gratitude ♡
+        </div>
+
+        <div class="message-credits">
+
+            <div class="credit-left">
+                <strong>Created by Kent Harold Calope</strong><br>
+                College of Information and Communication Technology<br>
+                From University of Northwestern Mindanao
+            </div>
+
+            <div class="credit-right">
+                From Mery Grace Calope
+            </div>
+
+        </div>
+
+        <button class="close-btn" onclick="closeMessage()">
+            Close ♡
+        </button>
+
+    </div>
+
+</div>
+
+<!-- BUTTERFLIES -->
+
+<div class="butterfly b1">🦋</div>
+<div class="butterfly b2">🦋</div>
+<div class="butterfly b3">🦋</div>
+
+<script>
+
+function openEnvelope() {
+
+    const envelope = document.getElementById("envelope");
+
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+
+        document.getElementById("home").style.display = "none";
+
+        document.getElementById("memories").style.display = "block";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }, 700);
+
+}
+
+let bookOpened = false;
+
+function openBook() {
+
+    if (bookOpened) return;
+
+    bookOpened = true;
+
+    document.getElementById("book").classList.add("open");
+
+    setTimeout(() => {
+
+        document.getElementById("messageOverlay").style.display = "flex";
+
+    }, 1000);
+
+}
+
+function closeMessage() {
+
+    document.getElementById("messageOverlay").style.display = "none";
+
+    document.getElementById("book").classList.remove("open");
+
+    bookOpened = false;
+
+}
+
+document.getElementById("messageOverlay").addEventListener("click", function(e) {
+
+    if (e.target === this) {
+        closeMessage();
+    }
+
+});
+
+document.addEventListener("keydown", function(e) {
+
+    if (e.key === "Escape") {
+        closeMessage();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
